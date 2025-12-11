@@ -24,8 +24,9 @@ func (Menu) Fields() []ent.Field {
 // Edges of the Menu.
 func (Menu) Edges() []ent.Edge {
 	return []ent.Edge{
-		// 中间表关系 (Menu -> CasRoleMenu)
-		edge.To("roles", Role.Type).
+		// 虚拟边：Menu 被 Role 拥有 (反向关系)
+		edge.From("roles", Role.Type).
+			Ref("menus").
 			Through("role_menus", RoleMenu.Type),
 	}
 }

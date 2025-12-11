@@ -1,0 +1,9 @@
+/cache
+.idea
+.DS_Store
+
+#防止子目录生成.serena文件,可能导致脑裂
+# 1. 先忽略所有目录下的 .serena
+**/.serena/
+# 2. 再重新包含(白名单)根目录下的 .serena
+!/.serena/

@@ -26,9 +26,8 @@ func (Role) Fields() []ent.Field {
 // Edges of the Role.
 func (Role) Edges() []ent.Edge {
 	return []ent.Edge{
-		// 虚拟边：直接访问菜单数组 (通过中间表)
-		edge.From("menus", Menu.Type).
-			Ref("roles").
+		// 虚拟边：Role 拥有菜单 (通过中间表)
+		edge.To("menus", Menu.Type).
 			Through("role_menus", RoleMenu.Type),
 	}
 }

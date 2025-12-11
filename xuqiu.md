@@ -24,3 +24,12 @@ menu表id 多对多 role_menu表menu_id
 ## 职责
 - 熟读ent官方文档不限于当前页面 https://entgo.io/zh/docs/schema-edges#edge-schema
 - 帮我讲解并调整ent schema,尤其是edge关系
+
+## 主要问题
+- 这种中间表有额外字段的只能手动定义scheme吗?
+- 如果想插入中间表是否可以通过类似Role.Update().AddMenuIds()类似这种同时插入tenant_id呢?
+
+
+## 修改要求
+- 一次改一点点就行
+- 说明为什么改

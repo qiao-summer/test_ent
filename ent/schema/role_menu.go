@@ -4,6 +4,7 @@ import (
 	"entgo.io/ent"
 	"entgo.io/ent/schema/edge"
 	"entgo.io/ent/schema/field"
+	"entgo.io/ent/schema/index"
 )
 
 // RoleMenu holds the schema definition for the RoleMenu entity.
@@ -18,6 +19,10 @@ func (RoleMenu) Fields() []ent.Field {
 			Comment("ID | 主键id"),
 		field.Uint8("tenant_id").
 			Comment("tenant | 租户id"),
+		field.Uint64("role_id").
+			Comment("Role ID | 角色ID"),
+		field.Uint64("menu_id").
+			Comment("Menu ID | 菜单ID"),
 	}
 }
 
@@ -35,5 +40,13 @@ func (RoleMenu) Edges() []ent.Edge {
 			Unique().
 			Required().
 			Field("menu_id"),
+	}
+}
+
+// Indexes of the RoleMenu.
+func (RoleMenu) Indexes() []ent.Index {
+	return []ent.Index{
+		index.Fields("role_id", "menu_id").
+			Unique(),
 	}
 }
